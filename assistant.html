@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VISION AI Assistant</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: white;
+    text-align: center;
+}
+header {
+    background: #102b50;
+    padding: 25px;
+}
+h1 { color: #00d9ff; }
+.container { padding: 25px; }
+.card {
+    background: #12345a;
+    padding: 25px;
+    margin: 20px auto;
+    border-radius: 12px;
+    max-width: 500px;
+}
+textarea {
+    width: 90%;
+    height: 100px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+button {
+    background: #00c8ff;
+    color: #071426;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>VISION AI</h1>
+<p>Your Intelligent Assistant</p>
+</header>
+
+<div class="container">
+
+<h2>Meet Your AI Assistant</h2>
+<p>Think beyond limits. Explore new possibilities.</p>
+
+<div class="card">
+<h2>Ask VISION AI</h2>
+<p>What would you like help with?</p>
+
+<textarea id="question" placeholder="Type your question here..."></textarea>
+
+<br>
+
+<button onclick="alert('Your AI Assistant will be connected soon!')">
+Ask VISION AI
+</button>
+</div>
+
+<button onclick="window.location.href='dashboard.html'">
+Back to Dashboard
+</button>
+
+</div>
+
+</body>
+</html>
