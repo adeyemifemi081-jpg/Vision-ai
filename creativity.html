@@ -85,6 +85,8 @@ Back to Dashboard
 </div>
 <script>
 function generateWriting() {
+    function generateIdeas() {
+
     let topic = document.getElementById("writingTopic").value;
 
     if (topic.trim() === "") {
@@ -92,9 +94,26 @@ function generateWriting() {
         return;
     }
 
-    document.getElementById("writingResult").innerText =
-        "Your creative writing topic is: " + topic +
-        ". Start by developing your ideas into an interesting story!";
-}
+    let story = `
+    Title: The Future of ${topic}
+
+    Introduction:
+    Imagine a world where new ideas and technology transform everyday life.
+
+    The Beginning:
+    It all started when people discovered new ways to use ${topic} to solve problems and improve their lives.
+
+    The Challenge:
+    As the world changed, people faced new challenges and opportunities. They had to think creatively and work together.
+
+    The Future:
+    With imagination, innovation and determination, humanity discovered amazing possibilities.
+
+    Conclusion:
+    The future belongs to those who dare to imagine, create and innovate.
+    `;
+
+    document.getElementById("writingResult").innerText = story;
+    }
 </script>
 </html>
