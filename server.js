@@ -6,7 +6,9 @@ const OpenAI = require("openai");
 const app = express();
 
 app.use(cors());
-app.use(express.json());
+app.get("/", (req, res) => {
+    res.send("VISION AI server is running successfully!");
+});
 
 const client = new OpenAI({
     apiKey: process.env.OPENAI_API_KEY
