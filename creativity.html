@@ -57,8 +57,7 @@ button {
 
 <textarea id="writingTopic" placeholder="Enter your writing topic"></textarea>
 
-<button onclick="generateWriting()">Generate Ideas</button>
-
+<button onclick="generateIdeas()">Generate Ideas</button>
 <p id="writingResult"></p>
 
 </div>
@@ -84,36 +83,36 @@ Back to Dashboard
 
 </div>
 <script>
-function generateWriting() {
-    function generateIdeas() {
 
-    let topic = document.getElementById("writingTopic").value;
+function generateIdeas() {
 
-    if (topic.trim() === "") {
-        alert("Please enter a writing topic!");
-        return;
-    }
+ let topic = document.getElementById("writingTopic").value;
 
-    let story = `
-    Title: The Future of ${topic}
+ if (topic.trim() === "") {
+ alert("Please enter a writing topic!");
+return;
+ }
 
-    Introduction:
-    Imagine a world where new ideas and technology transform everyday life.
+ let story = `
+Title: The Future of ${topic}
 
-    The Beginning:
-    It all started when people discovered new ways to use ${topic} to solve problems and improve their lives.
+Introduction:
+ Imagine a world where new ideas and technology transform everyday life.
 
-    The Challenge:
-    As the world changed, people faced new challenges and opportunities. They had to think creatively and work together.
+The Beginning:
+ It all started when people discovered new ways to use ${topic} to solve problems and improve their lives.
 
-    The Future:
-    With imagination, innovation and determination, humanity discovered amazing possibilities.
+The Challenge:
+ As the world changed, people faced new challenges and opportunities. They had to think creatively and work together.
 
-    Conclusion:
-    The future belongs to those who dare to imagine, create and innovate.
-    `;
+ The Future:
+With imagination, innovation and determination, humanity discovered amazing possibilities.
 
-    document.getElementById("writingResult").innerText = story;
-    }
+Conclusion:
+The future belongs to those who dare to imagine, create and innovate.
+`;
+
+document.getElementById("writingResult").innerText = story;
+ }
 </script>
 </html>
