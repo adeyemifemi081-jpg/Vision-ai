@@ -76,6 +76,38 @@ Back to Dashboard
 </button>
 
 </div>
+<div class="chat-container">
+  <h2>VISION AI Assistant</h2>
+  <p>Your intelligent AI companion.</p>
 
+  <div id="chatBox">
+    <p><b>VISION AI:</b> Hello! How can I help you today?</p>
+  </div>
+
+  <input
+    type="text"
+    id="userMessage"
+    placeholder="Ask VISION AI anything..."
+  >
+
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function sendMessage() {
+  let message = document.getElementById("userMessage").value;
+
+  if (message.trim() === "") return;
+
+  let chat = document.getElementById("chatBox");
+
+  chat.innerHTML += "<p><b>You:</b> " + message + "</p>";
+
+  chat.innerHTML +=
+    "<p><b>VISION AI:</b> Your question has been received. AI connection is coming soon!</p>";
+
+  document.getElementById("userMessage").value = "";
+}
+</script>
 </body>
 </html>
