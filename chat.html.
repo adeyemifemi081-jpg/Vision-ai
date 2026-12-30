@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VISION AI Assistant</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.chat-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #1e293b;
+    border-radius: 12px;
+}
+
+#chatBox {
+    min-height: 200px;
+    text-align: left;
+    padding: 15px;
+    background: #334155;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 65%;
+    padding: 12px;
+}
+
+button {
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+<h1>VISION AI</h1>
+<h3>Your Personal AI Assistant</h3>
+
+<div id="chatBox">
+<p>VISION AI: Hello! How can I help you today?</p>
+</div>
+
+<input type="text" id="userInput" placeholder="Ask me anything...">
+
+<button onclick="sendMessage()">Send</button>
+</div>
+
+<script src="chat.js"></script>
+
+</body>
+</html>
