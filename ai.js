@@ -1,29 +1,23 @@
 
 async function askVisionAI(message) {
-
     const response = await fetch(
-        "https://api.openai.com/v1/responses",
+        "https://YOUR-RENDER-SERVICE.onrender.com/chat",
         {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                model: "gpt-4.1-mini",
-                input: message
+                message: message
             })
         }
     );
 
-    if (!response.ok) {
-        throw new Error("AI connection failed");
-    }
-
     const data = await response.json();
 
-    return data.output
-        .flatMap(item => item.content || [])
-        .filter(item => item.type === "output_text")
-        .map(item => item.text)
-        .join("\n");
+    if (!response.ok) {
+        throw new Error(data.error || "AI connection failed");
+    }
+
+    return data.reply;
 }
