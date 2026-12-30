@@ -83,5 +83,18 @@ Back to Dashboard
 
 
 </div>
-</body>
+<script>
+function generateWriting() {
+    let topic = document.getElementById("writingTopic").value;
+
+    if (topic.trim() === "") {
+        alert("Please enter a writing topic!");
+        return;
+    }
+
+    document.getElementById("writingResult").innerText =
+        "Your creative writing topic is: " + topic +
+        ". Start by developing your ideas into an interesting story!";
+}
+</script>
 </html>
