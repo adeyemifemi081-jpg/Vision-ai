@@ -2,18 +2,14 @@
 
 const express = require("express");
 const cors = require("cors");
-const OpenAI = require("openai");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.get("/", (req, res) => {
-    res.send("VISION AI server is running successfully!");
-});
 
-const client = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY
+app.get("/", (req, res) => {
+    res.send("VISION AI is running successfully!");
 });
 
 app.post("/chat", async (req, res) => {
@@ -26,13 +22,34 @@ app.post("/chat", async (req, res) => {
             });
         }
 
-        const response = await client.responses.create({
-            model: "gpt-4.1-mini",
-            input: message
-        });
+        const response = await fetch(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": process.env.Gemini_API_kay
+                },
+                body: JSON.stringify({
+                    contents: [{
+                        parts: [{ text: message }]
+                    }]
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            return res.status(500).json({
+                error: data.error?.message || "Gemini connection failed."
+            });
+        }
 
         res.json({
-            reply: response.output_text
+            reply: data.candidates?.[0]?.content?.parts
+                ?.map(part => part.text || "")
+                .join("") || "No response received."
         });
 
     } catch (error) {
@@ -49,3 +66,4 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log("VISION AI server is running.");
 });
+
