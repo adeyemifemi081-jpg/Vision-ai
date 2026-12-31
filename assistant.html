@@ -94,20 +94,41 @@ Back to Dashboard
 </div>
 
 <script>
-function sendMessage() {
-  let message = document.getElementById("userMessage").value;
+async function sendMessage() {
+  async function sendMessage() {
+    const input = document.getElementById("userMessage");
+    const chat = document.getElementById("chatBox");
+    const message = input.value.trim();
 
-  if (message.trim() === "") return;
+    if (!message) return;
 
-  let chat = document.getElementById("chatBox");
+    const userText = document.createElement("p");
+    userText.textContent = "You: " + message;
+    chat.appendChild(userText);
 
-  chat.innerHTML += "<p><b>You:</b> " + message + "</p>";
+    input.value = "";
 
-  chat.innerHTML +=
-    "<p><b>VISION AI:</b> Your question has been received. AI connection is coming soon!</p>";
+    const loading = document.createElement("p");
+    loading.textContent = "VISION AI is thinking...";
+    chat.appendChild(loading);
 
-  document.getElementById("userMessage").value = "";
+    try {
+        const response = await fetch("YOUR_RENDER_URL/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: message })
+        });
+
+        const data = await response.json();
+        loading.remove();
+
+        const reply = document.createElement("p");
+        reply.textContent = "VISION AI: " + (data.reply || data.error || "No response received.");
+        chat.appendChild(reply);
+
+    } catch (error) {
+        loading.textContent = "VISION AI: Connection failed. Please try again.";
+    }
 }
-</script>
-</body>
-</html>
