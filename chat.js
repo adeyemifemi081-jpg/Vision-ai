@@ -23,6 +23,9 @@ async function sendMessage() {
         const reply = await askVisionAI(message);
         aiMessage.textContent = "VISION AI: " + reply;
     } catch (error) {
+    aiMessage.textContent =
+        "VISION AI: I cannot connect right now. Please try again later.";
+    }
         aiMessage.textContent =
             "VISION AI: I cannot connect right now. Please try again later.";
     }
