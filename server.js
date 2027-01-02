@@ -1,6 +1,5 @@
 
 
-
 const express = require("express");
 const cors = require("cors");
 
@@ -49,6 +48,9 @@ app.post("/chat", async (req, res) => {
                         role: "user",
                         parts: [{ text: message }]
                     }],
+                    tools: [{
+                        google_search: {}
+                    }],
                     generationConfig: {
                         temperature: 0.7,
                         maxOutputTokens: 2048
@@ -86,6 +88,5 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log("VISION AI server is running on port " + PORT);
 });
-
 
 
