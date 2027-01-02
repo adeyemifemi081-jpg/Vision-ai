@@ -1,5 +1,6 @@
 
 
+
 const express = require("express");
 const cors = require("cors");
 
@@ -22,18 +23,36 @@ app.post("/chat", async (req, res) => {
             });
         }
 
+        const apiKey = process.env.Gemini_API_kay;
+
+        if (!apiKey) {
+            return res.status(500).json({
+                error: "Gemini API key is missing."
+            });
+        }
+
         const response = await fetch(
             "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
             {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "x-goog-api-key": process.env.Gemini_API_kay
+                    "x-goog-api-key": apiKey
                 },
                 body: JSON.stringify({
+                    systemInstruction: {
+                        parts: [{
+                            text: "You are VISION AI, a helpful, intelligent AI assistant created by the VISION AI technology ecosystem. Communicate naturally, clearly and accurately. Help people learn, create, solve problems and innovate. Never pretend to know something you do not know."
+                        }]
+                    },
                     contents: [{
+                        role: "user",
                         parts: [{ text: message }]
-                    }]
+                    }],
+                    generationConfig: {
+                        temperature: 0.7,
+                        maxOutputTokens: 2048
+                    }
                 })
             }
         );
@@ -41,6 +60,7 @@ app.post("/chat", async (req, res) => {
         const data = await response.json();
 
         if (!response.ok) {
+            console.error("Gemini error:", data);
             return res.status(500).json({
                 error: data.error?.message || "Gemini connection failed."
             });
@@ -53,7 +73,7 @@ app.post("/chat", async (req, res) => {
         });
 
     } catch (error) {
-        console.error(error);
+        console.error("VISION AI error:", error);
 
         res.status(500).json({
             error: "VISION AI is temporarily unavailable."
@@ -64,6 +84,8 @@ app.post("/chat", async (req, res) => {
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-    console.log("VISION AI server is running.");
+    console.log("VISION AI server is running on port " + PORT);
 });
+
+
 
