@@ -1,6 +1,9 @@
 
 
 
+
+let conversationHistory = [];
+
 async function sendMessage() {
     const input = document.getElementById("userInput");
     const chatBox = document.getElementById("chatBox");
@@ -15,19 +18,34 @@ async function sendMessage() {
 
     input.value = "";
 
+    conversationHistory.push({
+        role: "user",
+        parts: [{ text: message }]
+    });
+
     const aiMessage = document.createElement("p");
     aiMessage.textContent = "VISION AI: Thinking...";
     chatBox.appendChild(aiMessage);
 
     try {
-        const reply = await askVisionAI(message);
+        const reply = await askVisionAI(
+            message,
+            conversationHistory
+        );
+
         aiMessage.textContent = "VISION AI: " + reply;
+
+        conversationHistory.push({
+            role: "model",
+            parts: [{ text: reply }]
+        });
+
     } catch (error) {
-    aiMessage.textContent =
-        "VISION AI: I cannot connect right now. Please try again later.";
-    }
+        console.error("VISION AI error:", error);
+
         aiMessage.textContent =
-            "VISION AI: I cannot connect right now. Please try again later.";
+            "VISION AI: " + error.message;
+
+        conversationHistory.pop();
     }
 }
-
