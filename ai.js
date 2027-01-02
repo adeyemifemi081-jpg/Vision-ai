@@ -1,7 +1,7 @@
 
 async function askVisionAI(message) {
     const response = await fetch(
-        "https://YOUR-RENDER-SERVICE.onrender.com/chat",
+        "https://vision-ai-qmw6.onrender.com/chat",
         {
             method: "POST",
             headers: {
