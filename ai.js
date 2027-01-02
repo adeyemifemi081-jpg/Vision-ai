@@ -1,5 +1,6 @@
 
-async function askVisionAI(message) {
+
+async function askVisionAI(message, conversationHistory = []) {
     const response = await fetch(
         "https://vision-ai-qmw6.onrender.com/chat",
         {
@@ -8,7 +9,8 @@ async function askVisionAI(message) {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                message: message
+                message: message,
+                history: conversationHistory.slice(0, -1)
             })
         }
     );
